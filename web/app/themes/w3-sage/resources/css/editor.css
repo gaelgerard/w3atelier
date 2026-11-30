@@ -42,6 +42,11 @@ p {
     margin-top: 1.25em;
     margin-bottom: 1.25em;
 }
+.wp-block-paragraph {
+a {
+    text-decoration: underline;
+}
+}
 .wp-block-separator:not(.is-style-wide):not(.is-style-dots) {
     width: 100px;
 }
