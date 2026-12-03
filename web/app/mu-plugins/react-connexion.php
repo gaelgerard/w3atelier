@@ -1,12 +1,13 @@
 <?php
 /**
+ * @var string $message_data
  * Plugin Name: Adaptateur d'enregistrement CF7 Submissions
- * Description: Enregistre manuellement des données de formulaire dans la structure Codexpert CF7 Submissions.
+ * Description: Enregistre manuellement des données de formulaire dans la structure Codexpert CF7 Submissions. *
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-function custom_save_to_cf7_submissions( $data_params ) {
+function custom_save_to_cf7_submissions( array $data_params ) {
     // 1. Vérifier que le nouveau plugin est actif
     if ( ! class_exists( '\Codexpert\CF7_Submissions\Database' ) ) {
         return false;
@@ -133,7 +134,7 @@ function handle_ggcom_react_form(WP_REST_Request $request) {
 
 //Enregistrement des formulaires de contact depuis le site www.gaelgerard.com
 if ( !function_exists('ggcom_react_form_save_and_notify')) {
-	function ggcom_react_form_save_and_notify ( $dataForm ) {
+	function ggcom_react_form_save_and_notify ( array $dataForm ) {
 		$from_name = $dataForm['from_name'] ?? '';
         $from_email = $dataForm['from_email'] ?? '';
         $from_phone = $dataForm['from_phone'] ?? '';
@@ -177,7 +178,6 @@ if ( !function_exists('ggcom_react_form_save_and_notify')) {
                 'status' => 'success',
                 'message' => 'Contact and message saved successfully',
                 'data' => array(
-                    'message' => $message_data,
                 ),
             );
         } else {
@@ -507,7 +507,7 @@ function handle_ggcom_visibility_result(WP_REST_Request $request) {
 
     $result_url = WEBSITE_URL.'/test-visibilite/audit/'.$token;
     
-    $subject = 'Votre diagnostic de visibilité en ligne';
+    $subject = '🚀 Votre diagnostic de visibilité en ligne';
 
     $score_html = $score !== null
         ? '<p style="font-size:18px;"><strong>Votre score de visibilité : '

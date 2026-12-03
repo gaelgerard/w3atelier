@@ -56,3 +56,4 @@ migration-wp7-php9.md
 wp-cli.local.yml
 web/llms.txt
 web/app/object-cache.php
+intelephense-stubs.php
