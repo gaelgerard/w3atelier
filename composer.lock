@@ -2036,16 +2036,16 @@
     "packages-dev": [
         {
             "name": "johnbillion/query-monitor",
-            "version": "4.1.1",
+            "version": "4.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/johnbillion/query-monitor.git",
-                "reference": "e53a8172c8e24da8c44ebe0fde864b71ea3bb90a"
+                "reference": "4df9b142ad820979ca355da917eabe987c015498"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/johnbillion/query-monitor/zipball/e53a8172c8e24da8c44ebe0fde864b71ea3bb90a",
-                "reference": "e53a8172c8e24da8c44ebe0fde864b71ea3bb90a",
+                "url": "https://api.github.com/repos/johnbillion/query-monitor/zipball/4df9b142ad820979ca355da917eabe987c015498",
+                "reference": "4df9b142ad820979ca355da917eabe987c015498",
                 "shasum": ""
             },
             "require": {
@@ -2055,7 +2055,7 @@
             "require-dev": {
                 "dealerdirect/phpcodesniffer-composer-installer": "0.7.2",
                 "guzzlehttp/guzzle": "^7.0",
-                "johnbillion/plugin-infrastructure": "2.9.9",
+                "johnbillion/plugin-infrastructure": "3.0.0",
                 "johnbillion/wp-compat": "3.0.1",
                 "php-stubs/wordpress-stubs": "7.1.0",
                 "phpcompatibility/phpcompatibility-wp": "2.1.8",
@@ -2101,7 +2101,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-27T01:18:32+00:00"
+            "time": "2026-11-26T17:45:28+00:00"
         },
         {
             "name": "laravel/pint",
