@@ -40,10 +40,6 @@
   </div>
 
   {{-- Pagination --}}
-  <div class="mt-12">
-    {!! get_the_posts_navigation([
-        'prev_text' => '← ' . __('Précédent', 'sage'),
-        'next_text' => __('Suivant', 'sage') . ' →'
-    ]) !!}
-  </div>
+        <x-pagination />
+
 @endsection

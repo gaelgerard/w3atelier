@@ -26,10 +26,10 @@
       <div class="min-w-0 flex-1">
         <nav aria-label="Fil d'Ariane" class="mb-8 flex items-center text-sm text-gray-500 dark:text-gray-400">
           <div class="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-gray-200/80 bg-gray-50/80 px-3.5 py-2 dark:border-gray-800 dark:bg-gray-900/50 [&_a]:font-medium [&_a]:text-gray-600 [&_a]:transition-colors hover:[&_a]:text-gray-900 dark:[&_a]:text-gray-300 dark:hover:[&_a]:text-white [&_.breadcrumb_last]:font-semibold [&_.breadcrumb_last]:text-gray-900 dark:[&_.breadcrumb_last]:text-white">
-  
-         @if ( function_exists('yoast_breadcrumb') ) 
-               {!! yoast_breadcrumb( '<p id="breadcrumbs">','</p>' ) !!}
-          @endif
+
+            @if ( function_exists('yoast_breadcrumb') )
+            {!! yoast_breadcrumb( '<p id="breadcrumbs">','</p>' ) !!}
+            @endif
           </div>
         </nav>
 
@@ -58,7 +58,8 @@
           @endwhile
         </ul>
 
-        {!! get_the_posts_navigation() !!}
+        <x-pagination />
+
       </div>
 
     </div>

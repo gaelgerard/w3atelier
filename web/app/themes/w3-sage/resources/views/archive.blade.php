@@ -38,7 +38,8 @@
         @endwhile
       </ul>
       
-        {!! get_the_posts_navigation() !!}
+        <x-pagination />
+        
       </div>
       
     </div>
