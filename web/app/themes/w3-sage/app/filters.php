@@ -6,6 +6,7 @@
 
 namespace App;
 use Illuminate\Support\Str;
+use WP_Error;
 /**
  * Add "… Continued" to the excerpt.
  *
@@ -65,7 +66,7 @@ add_action('wp_head', ['App\Controllers\TagController', 'no_index_lowtags']);
 
 add_filter( 'wpseo_breadcrumb_links', 'App\force_real_category_breadcrumb' );
 
-function force_real_category_breadcrumb( $links ) {
+function force_real_category_breadcrumb( array $links ) {
     // On n'agit que sur les articles seuls
     if ( is_singular( 'post' ) ) {
         $categories = get_the_category();
@@ -194,7 +195,7 @@ add_filter('posts_groupby', function ($groupby) {
 // excerpt_more should be set the empty.
 // add_filter( 'excerpt_more', '__return_empty_string', 21 );
 
-function wpse_134143_excerpt_more_link( $excerpt ) {
+function wpse_134143_excerpt_more_link( string $excerpt ) {
     if (is_admin()) return $excerpt;
 
     $link = \Roots\view('components.read-more')->render();
@@ -209,7 +210,7 @@ add_filter( 'the_excerpt', __NAMESPACE__ . '\\wpse_134143_excerpt_more_link', 21
  */
 add_filter('get_the_excerpt', 'App\dynamic_search_excerpt', 20);
 
-function dynamic_search_excerpt($excerpt) {
+function dynamic_search_excerpt(string $excerpt) {
     if (!is_search() || is_admin()) return $excerpt;
 
     $query = get_search_query();
@@ -252,8 +253,9 @@ add_filter('the_content', 'App\highlight_search_results', 30);
 add_filter('the_excerpt', 'App\highlight_search_results', 30);
 add_filter('the_title', 'App\highlight_search_results', 30);
 
-function highlight_search_results($text) {
-    if (is_search() && !is_admin()) {
+function highlight_search_results(string $text) {
+    // On vérifie qu'on est sur une recherche, hors admin, ET dans la boucle principale des résultats
+    if (is_search() && !is_admin() && in_the_loop() && is_main_query()) {
         $query = get_search_query();
         if ($query) {
             // 1. On prépare les mots (3 lettres min)
@@ -266,9 +268,7 @@ function highlight_search_results($text) {
                 // 2. On crée la liste de mots : (mot1|mot2|mot3)
                 $keys = implode('|', $words);
 
-                // 3. LA REGEX "SÉCURISÉE" :
-                // On cherche le mot clé, potentiellement suivi de lettres (pour le pluriel/accents)
-                // Mais on utilise un "callback" pour ne pas toucher au HTML
+                // 3. LA REGEX "SÉCURISÉE"
                 $text = preg_replace_callback(
                     '/(?![^<]*>)\b(' . $keys . ')[a-zàâäéèêëîïôöùûüç]*/iu',
                     function($matches) {
@@ -281,6 +281,7 @@ function highlight_search_results($text) {
     }
     return $text;
 }
+
 
 
 function custom_excerpt_length( $length ) {
@@ -305,7 +306,7 @@ add_action('rest_api_init', 'App\register_random_tags_endpoint');
 /**
  * Callback function to fetch random tags.
  */
-function get_random_tags($request) {
+function get_random_tags(object $request) {
     // Number of tags to fetch randomly
     $num_tags = isset($request['number']) ? intval($request['number']) : 3;
 
