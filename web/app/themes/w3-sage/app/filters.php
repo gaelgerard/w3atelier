@@ -206,44 +206,70 @@ function wpse_134143_excerpt_more_link( string $excerpt ) {
 add_filter( 'the_excerpt', __NAMESPACE__ . '\\wpse_134143_excerpt_more_link', 21 );
 
 /**
- * EXTRAIT DYNAMIQUE + SURLIGNAGE INTÉGRÉ
+ * EXTRAIT PERSONNALISÉ (YOAST SUR BLOG/ARCHIVES + EXTRAIT DYNAMIQUE & SURLIGNAGE SUR RECHERCHE)
  */
-add_filter('get_the_excerpt', 'App\dynamic_search_excerpt', 20);
+add_filter('get_the_excerpt', 'App\custom_dynamic_excerpt', 20);
 
-function dynamic_search_excerpt(string $excerpt) {
-    if (!is_search() || is_admin()) return $excerpt;
-
-    $query = get_search_query();
-    $content = get_the_content();
-    $content = strip_shortcodes($content);
-    $content = wp_strip_all_tags($content);
-    $content = str_replace(["\r", "\n"], ' ', $content);
-    $content = preg_replace('/\s+/', ' ', $content);
-
-    $words = preg_split('/\s+/', preg_quote($query), -1, PREG_SPLIT_NO_EMPTY);
-    $words = array_filter($words, function($word) { return mb_strlen($word) >= 3; });
-
-    if (empty($words)) return $excerpt;
-
-    // On cherche le premier mot pour le positionnement
-    $first_word = reset($words);
-    $pos = mb_stripos($content, $first_word);
-
-    if ($pos !== false) {
-        $start = max(0, $pos - 80);
-        $fragment = mb_substr($content, $start, 250);
-        $prefix = ($start > 0) ? '...' : '';
-        $suffix = (mb_strlen($content) > ($start + 250)) ? '...' : '';
-        
-        $final_text = $prefix . $fragment . $suffix;
-
-        // --- FORCE LE SURLIGNAGE ICI ---
-        return highlight_search_results($final_text);
+function custom_dynamic_excerpt(string $excerpt): string {
+    if (is_admin()) {
+        return $excerpt;
     }
 
-    // Si on garde l'extrait par défaut, on le surligne aussi
-    return highlight_search_results($excerpt);
+    $post_id = get_the_ID();
+    $yoast_desc = '';
+
+    // 1. Récupération rapide via l'API moderne de Yoast (variables déjà compilées)
+    if (function_exists('YoastSEO')) {
+        $meta_helper = YoastSEO()->meta->for_post($post_id);
+        $yoast_desc = $meta_helper ? $meta_helper->description : '';
+    }
+
+    // 2. Fallback si l'article n'est pas encore dans l'index Yoast (ex: aperçu brouillon)
+    if (empty($yoast_desc)) {
+        $raw_meta = get_post_meta($post_id, '_yoast_wpseo_metadesc', true);
+        if (!empty($raw_meta) && function_exists('wpseo_replace_vars')) {
+            $yoast_desc = wpseo_replace_vars($raw_meta, get_post($post_id));
+        }
+    }
+
+    // Nettoyage des balises HTML éventuelles générées par les variables
+    $yoast_desc = !empty($yoast_desc) ? esc_html(wp_strip_all_tags($yoast_desc)) : '';
+
+    // 3. Sur le blog, les catégories et autres archives : on privilégie Yoast
+    if (!is_search()) {
+        return !empty($yoast_desc) ? $yoast_desc : $excerpt;
+    }
+
+    // 4. Sur la page de recherche : extraction contextuelle autour du mot recherché
+    $query = get_search_query();
+    $content = wp_strip_all_tags(strip_shortcodes(get_the_content()));
+    $content = preg_replace('/\s+/', ' ', str_replace(["\r", "\n"], ' ', $content));
+
+    $words = array_filter(
+        preg_split('/\s+/', preg_quote($query), -1, PREG_SPLIT_NO_EMPTY),
+        fn($word) => mb_strlen($word) >= 3
+    );
+
+    if (!empty($words)) {
+        $first_word = reset($words);
+        $pos = mb_stripos($content, $first_word);
+
+        if ($pos !== false) {
+            $start = max(0, $pos - 80);
+            $fragment = mb_substr($content, $start, 250);
+            $prefix = ($start > 0) ? '...' : '';
+            $suffix = (mb_strlen($content) > ($start + 250)) ? '...' : '';
+
+            return highlight_search_results($prefix . $fragment . $suffix);
+        }
+    }
+
+    // 5. Fallback sur la recherche : si le mot n'est pas dans le corps du texte, on prend Yoast ou l'extrait par défaut
+    $fallback = !empty($yoast_desc) ? $yoast_desc : $excerpt;
+    
+    return highlight_search_results($fallback);
 }
+
 
 /**
  * 2. Surligner les mots-clés (Exécuté APRES l'extrait)
