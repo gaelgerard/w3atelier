@@ -55,34 +55,41 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   /**
-   * Search form on clic
-   */
-  const searchButton = document.getElementById('search-form-button');
-  const searchWrapper = document.getElementById('search-form-wrapper');
-  const closeButton = document.getElementById('close-search'); // Optionnel si tu l'ajoutes
+ * Search form on click
+ */
+// 1. On utilise querySelectorAll pour récupérer TOUS les boutons (header + footer)
+const searchButtons = document.querySelectorAll('.search-form-button');
 
-  const toggleSearch = (state) => {
-      if (state === 'open') {
-          searchWrapper.classList.remove('translate-x-full');
-          searchWrapper.classList.add('translate-x-0');
-          document.body.style.overflow = 'hidden'; // Bloque le scroll
-          
-          // Focus automatique sur le champ de recherche pour l'utilisateur
-          const input = searchWrapper.querySelector('input[type="search"], input[type="text"]');
-          if (input) setTimeout(() => input.focus(), 300); 
-      } else {
-          searchWrapper.classList.add('translate-x-full');
-          searchWrapper.classList.remove('translate-x-0');
-          document.body.style.overflow = ''; // Libère le scroll
-      }
-  };
+const searchWrapper = document.getElementById('search-form-wrapper');
+const closeButton = document.getElementById('close-search');
 
-  // Clic sur l'icône loupe
-  searchButton.addEventListener('click', (e) => {
-      e.preventDefault();
-      const isOpen = searchWrapper.classList.contains('translate-x-0');
-      toggleSearch(isOpen ? 'close' : 'open');
-  });
+const toggleSearch = (state) => {
+    if (!searchWrapper) return; // Sécurité si le wrapper n'existe pas
+
+    if (state === 'open') {
+        searchWrapper.classList.remove('translate-x-full');
+        searchWrapper.classList.add('translate-x-0');
+        document.body.style.overflow = 'hidden';
+        
+        const input = searchWrapper.querySelector('input[type="search"], input[type="text"]');
+        if (input) setTimeout(() => input.focus(), 300); 
+    } else {
+        searchWrapper.classList.add('translate-x-full');
+        searchWrapper.classList.remove('translate-x-0');
+        document.body.style.overflow = '';
+    }
+};
+
+// 2. On attache l'événement sur CHAQUE bouton trouvé
+searchButtons.forEach((button) => {
+    button.addEventListener('click', (e) => {
+        e.preventDefault();
+        console.log('clickSearch');
+        const isOpen = searchWrapper.classList.contains('translate-x-0');
+        toggleSearch(isOpen ? 'close' : 'open');
+    });
+});
+
 
   // Clic sur un bouton fermer (si présent)
   if (closeButton) {
