@@ -76,7 +76,7 @@
     "wp-plugin/wordpress-importer": "^0.9.5",
     "wp-plugin/wp-crontrol": "^2.0.0",
     "wp-plugin/wp-mail-logging": "^1.16.0",
-    "wp-plugin/wordpress-seo": "^28.3",
+    "wp-plugin/wordpress-seo": "^29.0",
     "wp-plugin/wp-super-cache": "^3.1",
     "wp-plugin/redis-cache": "^3.0.0"
   },

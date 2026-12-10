@@ -37,7 +37,10 @@ class App extends Composer
             ],
             'author_domain' => $this->getCleanDomain($url),
             'author_avatar' => $avatar,
+            'showArchiveDescription' => get_the_archive_description() && ! is_paged(),
+            'currentPage' => max(1, get_query_var('paged')),
         ];
+
     }
 
     /**

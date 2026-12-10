@@ -19,7 +19,7 @@
       @include('sections.archive-sidebar')
       
       <div class="min-w-0 flex-1">
-        @if ( get_the_archive_description() )
+        @if ( $showArchiveDescription )
         <div class="prose space-y-2">
           {!! get_the_archive_description() !!}
         </div>
