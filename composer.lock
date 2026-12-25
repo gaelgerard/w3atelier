@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "composer/installers",
-            "version": "v2.3.0",
+            "version": "v2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/installers.git",
-                "reference": "12fb2dfe5e16183de69e784a7b84046c43d97e8e"
+                "reference": "d4ed731e9e1a7c13de31273d536a718f3dffcb16"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/installers/zipball/12fb2dfe5e16183de69e784a7b84046c43d97e8e",
-                "reference": "12fb2dfe5e16183de69e784a7b84046c43d97e8e",
+                "url": "https://api.github.com/repos/composer/installers/zipball/d4ed731e9e1a7c13de31273d536a718f3dffcb16",
+                "reference": "d4ed731e9e1a7c13de31273d536a718f3dffcb16",
                 "shasum": ""
             },
             "require": {
@@ -25,12 +25,12 @@
                 "php": "^7.2 || ^8.0"
             },
             "require-dev": {
-                "composer/composer": "^1.10.27 || ^2.7",
-                "composer/semver": "^1.7.2 || ^3.4.0",
-                "phpstan/phpstan": "^1.11",
-                "phpstan/phpstan-phpunit": "^1",
-                "symfony/phpunit-bridge": "^7.1.1",
-                "symfony/process": "^5 || ^6 || ^7"
+                "composer/composer": "^1.10.27 || ^2.7.8",
+                "composer/semver": "^1.7.2 || ^3.4.2",
+                "phpstan/phpstan": "^1.11.11",
+                "phpstan/phpstan-phpunit": "^1.4",
+                "phpunit/phpunit": "^8.5.39 || ^9.6.20",
+                "symfony/process": "^5 || ^6 || ^7.1.3"
             },
             "type": "composer-plugin",
             "extra": {
@@ -57,7 +57,6 @@
                 }
             ],
             "description": "A multi-framework Composer library installer",
-            "homepage": "https://composer.github.io/installers/",
             "keywords": [
                 "Dolibarr",
                 "Eliasis",
@@ -134,7 +133,7 @@
             ],
             "support": {
                 "issues": "https://github.com/composer/installers/issues",
-                "source": "https://github.com/composer/installers/tree/v2.3.0"
+                "source": "https://github.com/composer/installers/tree/v2.4.0"
             },
             "funding": [
                 {
@@ -144,13 +143,9 @@
                 {
                     "url": "https://github.com/composer",
                     "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/composer/composer",
-                    "type": "tidelift"
                 }
             ],
-            "time": "2024-06-24T20:46:46+00:00"
+            "time": "2026-12-14T08:57:49+00:00"
         },
         {
             "name": "gaelgerard/ggcom-mu-plugins",
@@ -1109,15 +1104,15 @@
         },
         {
             "name": "wp-plugin/cf7-submissions",
-            "version": "0.81",
+            "version": "0.82",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/cf7-submissions/",
-                "reference": "tags/0.81"
+                "reference": "tags/0.82"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/cf7-submissions.0.81.zip"
+                "url": "https://downloads.wordpress.org/plugin/cf7-submissions.0.82.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -1129,14 +1124,14 @@
                     "name": "Codexpert, Inc"
                 }
             ],
-            "description": "Save every Contact Form 7 submission and file upload to your database, turn senders into leads and reply from WordPress, even when emails fail.",
+            "description": "Save Contact Form 7 and WPForms entries to your database, turn senders into leads and reply from WordPress, even when emails fail.",
             "homepage": "https://pluggable.io/plugin/cf7-submissions",
             "support": {
                 "changelog": "https://wordpress.org/plugins/cf7-submissions/#developers",
                 "issues": "https://wordpress.org/support/plugin/cf7-submissions",
                 "source": "https://plugins.svn.wordpress.org/cf7-submissions"
             },
-            "time": "2026-12-10T02:45:36+00:00"
+            "time": "2026-12-24T10:40:14+00:00"
         },
         {
             "name": "wp-plugin/code-snippets",
@@ -1357,15 +1352,15 @@
         },
         {
             "name": "wp-plugin/email-address-encoder",
-            "version": "1.0.25",
+            "version": "1.0.26",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/email-address-encoder/",
-                "reference": "tags/1.0.25"
+                "reference": "tags/1.0.26"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/email-address-encoder.1.0.25.zip"
+                "url": "https://downloads.wordpress.org/plugin/email-address-encoder.1.0.26.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -1384,19 +1379,19 @@
                 "issues": "https://wordpress.org/support/plugin/email-address-encoder",
                 "source": "https://plugins.svn.wordpress.org/email-address-encoder"
             },
-            "time": "2026-09-29T13:03:58+00:00"
+            "time": "2026-12-22T21:05:58+00:00"
         },
         {
             "name": "wp-plugin/favicon-by-realfavicongenerator",
-            "version": "1.3.52",
+            "version": "1.3.53",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/favicon-by-realfavicongenerator/",
-                "reference": "tags/1.3.52"
+                "reference": "tags/1.3.53"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/favicon-by-realfavicongenerator.1.3.52.zip"
+                "url": "https://downloads.wordpress.org/plugin/favicon-by-realfavicongenerator.1.3.53.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -1415,7 +1410,7 @@
                 "issues": "https://wordpress.org/support/plugin/favicon-by-realfavicongenerator",
                 "source": "https://plugins.svn.wordpress.org/favicon-by-realfavicongenerator"
             },
-            "time": "2026-10-17T15:15:47+00:00"
+            "time": "2026-12-12T18:25:35+00:00"
         },
         {
             "name": "wp-plugin/french-slugs",
@@ -1512,15 +1507,15 @@
         },
         {
             "name": "wp-plugin/login-armor",
-            "version": "2.11.1",
+            "version": "2.11.6",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/login-armor/",
-                "reference": "tags/2.11.1"
+                "reference": "tags/2.11.6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/login-armor.2.11.1.zip"
+                "url": "https://downloads.wordpress.org/plugin/login-armor.2.11.6.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -1539,7 +1534,7 @@
                 "issues": "https://wordpress.org/support/plugin/login-armor",
                 "source": "https://plugins.svn.wordpress.org/login-armor"
             },
-            "time": "2026-12-09T22:15:32+00:00"
+            "time": "2026-12-24T11:05:32+00:00"
         },
         {
             "name": "wp-plugin/post-type-switcher",
@@ -1605,15 +1600,15 @@
         },
         {
             "name": "wp-plugin/redis-cache",
-            "version": "3.1.1",
+            "version": "3.1.2",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/redis-cache/",
-                "reference": "tags/3.1.1"
+                "reference": "tags/3.1.2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/redis-cache.3.1.1.zip"
+                "url": "https://downloads.wordpress.org/plugin/redis-cache.3.1.2.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -1632,7 +1627,7 @@
                 "issues": "https://wordpress.org/support/plugin/redis-cache",
                 "source": "https://plugins.svn.wordpress.org/redis-cache"
             },
-            "time": "2026-12-09T18:10:35+00:00"
+            "time": "2026-12-22T23:00:27+00:00"
         },
         {
             "name": "wp-plugin/search-exclude",
@@ -1760,15 +1755,15 @@
         },
         {
             "name": "wp-plugin/woo-cart-abandonment-recovery",
-            "version": "2.2.3",
+            "version": "2.2.4",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/woo-cart-abandonment-recovery/",
-                "reference": "tags/2.2.3"
+                "reference": "tags/2.2.4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/woo-cart-abandonment-recovery.2.2.3.zip"
+                "url": "https://downloads.wordpress.org/plugin/woo-cart-abandonment-recovery.2.2.4.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -1787,19 +1782,19 @@
                 "issues": "https://wordpress.org/support/plugin/woo-cart-abandonment-recovery",
                 "source": "https://plugins.svn.wordpress.org/woo-cart-abandonment-recovery"
             },
-            "time": "2026-11-24T10:26:20+00:00"
+            "time": "2026-12-14T10:00:28+00:00"
         },
         {
             "name": "wp-plugin/woocommerce",
-            "version": "11.3.1",
+            "version": "11.4.1",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/woocommerce/",
-                "reference": "tags/11.3.1"
+                "reference": "tags/11.4.1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/woocommerce.11.3.1.zip"
+                "url": "https://downloads.wordpress.org/plugin/woocommerce.11.4.1.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -1818,7 +1813,7 @@
                 "issues": "https://wordpress.org/support/plugin/woocommerce",
                 "source": "https://plugins.svn.wordpress.org/woocommerce"
             },
-            "time": "2026-11-19T20:01:56+00:00"
+            "time": "2026-12-17T17:10:35+00:00"
         },
         {
             "name": "wp-plugin/woocommerce-pdf-invoices",
@@ -1884,15 +1879,15 @@
         },
         {
             "name": "wp-plugin/wordpress-seo",
-            "version": "29.0",
+            "version": "29.1",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/wordpress-seo/",
-                "reference": "tags/29.0"
+                "reference": "tags/29.1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/wordpress-seo.29.0.zip"
+                "url": "https://downloads.wordpress.org/plugin/wordpress-seo.29.1.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -1911,19 +1906,19 @@
                 "issues": "https://wordpress.org/support/plugin/wordpress-seo",
                 "source": "https://plugins.svn.wordpress.org/wordpress-seo"
             },
-            "time": "2026-12-02T06:20:43+00:00"
+            "time": "2026-12-14T08:55:35+00:00"
         },
         {
             "name": "wp-plugin/wp-crontrol",
-            "version": "2.0.1",
+            "version": "2.0.2",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/wp-crontrol/",
-                "reference": "tags/2.0.1"
+                "reference": "tags/2.0.2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/wp-crontrol.2.0.1.zip"
+                "url": "https://downloads.wordpress.org/plugin/wp-crontrol.2.0.2.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -1942,7 +1937,7 @@
                 "issues": "https://wordpress.org/support/plugin/wp-crontrol",
                 "source": "https://plugins.svn.wordpress.org/wp-crontrol"
             },
-            "time": "2026-11-30T15:53:16+00:00"
+            "time": "2026-12-21T14:15:30+00:00"
         },
         {
             "name": "wp-plugin/wp-mail-logging",
