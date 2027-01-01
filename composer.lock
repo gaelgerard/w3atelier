@@ -1569,15 +1569,15 @@
         },
         {
             "name": "wp-plugin/redirection",
-            "version": "5.10.1",
+            "version": "5.11.0",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/redirection/",
-                "reference": "tags/5.10.1"
+                "reference": "tags/5.11.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/redirection.5.10.1.zip"
+                "url": "https://downloads.wordpress.org/plugin/redirection.5.11.0.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -1596,7 +1596,7 @@
                 "issues": "https://wordpress.org/support/plugin/redirection",
                 "source": "https://plugins.svn.wordpress.org/redirection"
             },
-            "time": "2026-09-29T13:03:58+00:00"
+            "time": "2027-01-01T12:55:25+00:00"
         },
         {
             "name": "wp-plugin/redis-cache",
